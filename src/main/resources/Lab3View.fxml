@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.suslikov.labs_fx.features.lab3.Lab3Controller"
+      prefHeight="600.0" prefWidth="800.0"
+      spacing="8" style="-fx-padding:10;">
+
+    <Label text="Translator Program" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+    <!-- Выбор файла словаря -->
+    <HBox spacing="8">
+        <Label text="Dictionary File:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="filePathField" prefWidth="250" editable="false"/>
+        <Button fx:id="loadDictionaryButton" text="Load Dictionary from File"/>
+    </HBox>
+
+    <!-- Словарь -->
+    <Label text="Dictionary (edit below, format: word | translation):" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="langBook" prefHeight="150"/>
+
+    <!-- Текст для перевода -->
+    <Label text="Text to translate:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="langQuery" prefHeight="100"/>
+
+    <!-- Кнопки -->
+    <HBox spacing="8">
+        <Button fx:id="runButton" text="Translate"/>
+        <Button text="Clear Output" onAction="#onClear"/>
+    </HBox>
+
+    <!-- Вывод -->
+    <Label text="Console output:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="consoleArea" editable="false" prefHeight="200"/>
+</VBox>
