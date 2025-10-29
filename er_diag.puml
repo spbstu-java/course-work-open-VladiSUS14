@@ -1,0 +1,173 @@
+@startuml
+class com.suslikov.labs_fx.features.lab4.Lab4Controller {
+- TextArea consoleArea
+- Button runButton
+- TextArea numbersArea
+- TextArea stringsArea
+- ResultPrinter resultPrinter
++ void setResultPrinter(ResultPrinter)
++ void initialize()
++ void run()
++ void onClear()
++ {static} double average(List<Integer>)
++ {static} List<String> toUpperWithPrefix(List<String>)
++ {static} List<Integer> uniqueSquares(List<Integer>)
++ {static} T lastElement(Collection<T>)
++ {static} int sumEven(int[])
++ {static} Map<Character,String> toMap(List<String>)
+}
+
+
+interface com.suslikov.labs_fx.features.lab1.MoveStrategy {
+~ void move(String,String)
+~ String getDescription()
+}
+
+class com.suslikov.labs_fx.features.lab3.InvalidFileFormatException {
+}
+class com.suslikov.labs_fx.features.lab2.AnnotatedClass {
+- ResultPrinter resultPrinter
++ void setResultPrinter(ResultPrinter)
+- void print(String)
++ void publicMethod1(String)
++ int publicMethod2(int,int)
+# void protectedMethod1(String,int)
+# double protectedMethod2(double,double)
+- void privateMethod1()
+- String privateMethod2(String,String,String)
+- void privateMethod3()
+}
+
+
+class com.suslikov.labs_fx.features.lab1.FlyStrategy {
++ void move(String,String)
++ String getDescription()
+}
+
+class com.suslikov.labs_fx.features.lab1.Lab1Controller {
+- TextArea consoleArea
+- Button runButton
+- ComboBox<String> movementSelector
+- TextField startLocationField
+- TextField destinationField
+- Button clearButton
+- ResultPrinter resultPrinter
+- Hero hero
++ void initialize()
++ void setResultPrinter(ResultPrinter)
+- void printWelcomeMessage()
+- void executeMovement()
+- void setMovementStrategy(String)
++ void onClear()
+}
+
+
+class com.suslikov.labs_fx.features.lab3.Translator {
+- Map<String,String> dictionary
+- List<String> sortedKeys
++ boolean loadDictionary(String)
++ String translate(String)
++ Map<String,String> getDictionary()
++ List<String> getSortedKeys()
++ void loadDictionaryFromString(String)
+}
+
+
+class com.suslikov.labs_fx.features.lab3.FileReadException {
+}
+class com.suslikov.labs_fx.features.lab1.HorseStrategy {
++ void move(String,String)
++ String getDescription()
+}
+
+class com.suslikov.labs_fx.App {
++ void start(Stage)
++ {static} void main(String[])
+}
+
+class com.suslikov.labs_fx.features.lab1.Hero {
+- String name
+- MoveStrategy moveStrategy
++ void setMoveStrategy(MoveStrategy)
++ void move(String,String)
++ String getCurrentMove()
++ String getName()
+}
+
+
+class com.suslikov.labs_fx.features.lab1.TeleportStrategy {
++ void move(String,String)
++ String getDescription()
+}
+
+class com.suslikov.labs_fx.core.ResultPrinter {
+- TextArea console
++ void bindTo(TextArea)
++ void unbind()
++ void println(String)
++ void clear()
+}
+
+
+class com.suslikov.labs_fx.features.lab3.Lab3Controller {
+- TextArea consoleArea
+- Button runButton
+- Button loadDictionaryButton
+- TextArea langBook
+- TextArea langQuery
+- TextField filePathField
+- ResultPrinter resultPrinter
+- Translator translator
++ void setResultPrinter(ResultPrinter)
++ void initialize()
++ void loadDictionaryFromFile()
++ void translateText()
+- boolean loadDictionaryFromCurrentText()
++ void onClear()
++ void onResetDictionary()
+}
+
+
+class com.suslikov.labs_fx.features.lab2.Lab2Controller {
+- TextArea consoleArea
+- Button runButton
+- Button clearButton
+- ResultPrinter resultPrinter
++ void setResultPrinter(ResultPrinter)
++ void initialize()
++ void run()
++ void onClear()
+}
+
+
+class com.suslikov.labs_fx.features.lab1.WalkStrategy {
++ void move(String,String)
++ String getDescription()
+}
+
+class com.suslikov.labs_fx.ui.MainController {
+- ListView<String> tasksList
+- StackPane contentPane
+- ResultPrinter resultPrinter
+- Map<String,FXMLLoader> loaders
++ void initialize()
+- void showTask(String)
+}
+
+
+class com.suslikov.labs_fx.features.lab2.MethodInvoker {
++ {static} void invokeAnnotatedMethods(Object,ResultPrinter)
+- {static} Object[] createDefaultParameters(Class<?>[])
+- {static} Object getDefaultValue(Class<?>)
+}
+
+
+
+com.suslikov.labs_fx.features.lab3.Exception <|-- com.suslikov.labs_fx.features.lab3.InvalidFileFormatException
+com.suslikov.labs_fx.features.lab1.MoveStrategy <|.. com.suslikov.labs_fx.features.lab1.FlyStrategy
+com.suslikov.labs_fx.features.lab3.Exception <|-- com.suslikov.labs_fx.features.lab3.FileReadException
+com.suslikov.labs_fx.features.lab1.MoveStrategy <|.. com.suslikov.labs_fx.features.lab1.HorseStrategy
+javafx.application.Application <|-- com.suslikov.labs_fx.App
+com.suslikov.labs_fx.features.lab1.MoveStrategy <|.. com.suslikov.labs_fx.features.lab1.TeleportStrategy
+com.suslikov.labs_fx.features.lab1.MoveStrategy <|.. com.suslikov.labs_fx.features.lab1.WalkStrategy
+@enduml

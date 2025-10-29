@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.suslikov.labs_fx.features.lab1.Lab1Controller"
+      prefHeight="400.0" prefWidth="600.0"
+      spacing="8" style="-fx-padding:10;">
+
+    <Label text="Hero Movement Game" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+    <!-- Поля локаций -->
+    <HBox spacing="5">
+        <Label text="From:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="startLocationField" prefWidth="120" promptText="Start location"/>
+        <Label text="To:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="destinationField" prefWidth="120" promptText="Destination"/>
+    </HBox>
+
+    <!-- Выбор типа движения -->
+    <HBox spacing="5">
+        <Label text="Movement Type:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="movementSelector" prefWidth="150"/>
+    </HBox>
+
+    <!-- Кнопки -->
+    <HBox spacing="8">
+        <Button fx:id="runButton" text="Execute Movement"/>
+        <Button text="Clear" onAction="#onClear"/>
+    </HBox>
+
+    <Label text="Console output:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="consoleArea" editable="false" prefHeight="300"/>
+</VBox>
